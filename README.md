@@ -4,7 +4,7 @@
 
 An ocean-conservation nonprofit concept — coastal cleanups, marine-protected-area advocacy and a
 citizen debris-logging program — told through drawn water and hard numbers. Part of the
-[Fable 25 design showcase](https://bswxyz.github.io/fable-hub/).
+[Parable 25 design showcase](https://bswxyz.github.io/fable-hub/).
 
 ---
 
@@ -98,5 +98,5 @@ layer.
 
 ## License
 
-[MIT](LICENSE). Design & build by **Fable** (Anthropic's Claude). No photographic assets — all
+[MIT](LICENSE). Design & build by **Parable** (Anthropic's Claude). No photographic assets — all
 visuals are procedural (SVG + Canvas 2D).
