@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Driftline was built — the guide</title>
+<meta name="description" content="A walkthrough of Driftline's signature techniques: the layered canvas wave system, the scroll-depth descent, and data storytelling that rides the waves." />
+<meta name="theme-color" content="#0a2a43" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2a43'/%3E%3Cpath d='M8 26 Q16 16 24 26 T40 26 T56 26' stroke='%232bb4a6' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M8 40 Q16 30 24 40 T40 40 T56 40' stroke='%23bfe9df' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0a2a43;--panel:#0e3450;--ink:#eaf4f7;--dim:#9dbccb;--faint:#5c7d8e;--teal:#2bb4a6;--foam:#bfe9df;--coral:#ff7a59;--line:rgba(234,244,247,.10);--max:760px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--bg),#051b2e 60%,#020a16);min-height:100vh;color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}a:hover{color:var(--foam)}
+a:focus-visible{outline:2px solid var(--foam);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:clamp(28px,6vw,80px) clamp(18px,5vw,32px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:3rem;
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.top a{color:var(--dim);text-decoration:none}.top a:hover{color:var(--foam)}
+h1{font-family:"Spectral",serif;font-weight:300;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin-bottom:.6rem;letter-spacing:-.012em}
+h1 em{color:var(--foam);font-style:italic}
+.sub{color:var(--dim);font-size:1.08rem;margin-bottom:3rem;max-width:58ch}
+h2{font-family:"Spectral",serif;font-weight:400;font-size:clamp(1.5rem,3.6vw,2rem);margin:3rem 0 1rem;letter-spacing:-.01em}
+.ey{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:2.2rem}
+p{color:#c9dde6;margin:1rem 0}
+strong{color:var(--ink);font-weight:600}
+ul{margin:1rem 0 1rem 1.1rem;color:#c9dde6}li{margin:.45rem 0}
+pre{background:#07213a;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;margin:1.2rem 0;
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.7;color:#c9dde6}
+code{font-family:"IBM Plex Mono",monospace;font-size:.86em;color:var(--foam)}
+pre code{color:inherit}
+.rule{height:1px;background:var(--line);margin:3rem 0;border:0}
+.back{display:inline-block;margin-top:2.5rem;font-family:"IBM Plex Mono",monospace;font-size:.8rem;text-decoration:none}
+.waves{margin:2rem 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#07213a}
+.waves svg{display:block;width:100%;height:auto}
+figcaption{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--faint);margin-top:.6rem;letter-spacing:.06em}
+.note{border-left:2px solid var(--teal);padding-left:14px;font-family:"Spectral",serif;font-style:italic;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← Driftline</a>
+    <span>The guide · how it was built</span>
+  </div>
+
+  <span class="ey">Design showcase · build notes</span>
+  <h1>Waves, depth, and <em>receipts.</em></h1>
+  <p class="sub">Driftline is an ocean-conservation nonprofit concept built as one HTML file, one
+    stylesheet and one script — vanilla JS with GSAP for scroll work. No photos anywhere: the water
+    is drawn, the data is the imagery, and scrolling the page is a dive from the surface to the
+    midnight zone.</p>
+
+  <figure class="waves">
+    <svg viewBox="0 0 760 180" preserveAspectRatio="none" aria-label="Three layered translucent sine waves, teal on deep blue.">
+      <rect width="760" height="180" fill="#0a2a43"/>
+      <path d="M0 60 Q95 36 190 60 T380 60 T570 60 T760 60 V180 H0 Z" fill="rgba(43,180,166,.10)"/>
+      <path d="M0 95 Q95 122 190 95 T380 95 T570 95 T760 95 V180 H0 Z" fill="rgba(43,180,166,.14)"/>
+      <path d="M0 95 Q95 122 190 95 T380 95 T570 95 T760 95" fill="none" stroke="rgba(191,233,223,.35)" stroke-width="1.4"/>
+      <path d="M0 130 Q95 112 190 130 T380 130 T570 130 T760 130 V180 H0 Z" fill="rgba(16,64,88,.6)"/>
+    </svg>
+    <figcaption>The driftline: 3–4 translucent sine bands, each the sum of two sines, flowing at different speeds.</figcaption>
+  </figure>
+
+  <h2>The idea</h2>
+  <p>Nonprofit sites usually beg. Driftline <em>testifies</em>: every claim on the page is a number
+    that came off a scale, and the design's job is to make data feel like water. Three moves carry
+    the whole site — a wave system that flows across every section boundary, a scroll descent that
+    takes you from sunlight to midnight zone (with a depth gauge reading out the metres), and a
+    donation panel that converts dollars into kilograms in real time. Urgency lives in one coral
+    accent, used maybe three times. Everything else is patient, deep blue.</p>
+
+  <h2>The stack</h2>
+  <ul>
+    <li><strong>Plain HTML/CSS/JS.</strong> The waves are Canvas 2D and the descent is mostly a CSS
+      gradient — a framework would be ballast.</li>
+    <li><strong>GSAP 3.12 + ScrollTrigger</strong> (CDN, deferred) for exactly two scrubbed effects:
+      the depth-veil that darkens as you dive, and the hero waves' parallax. Everything else is
+      IntersectionObserver + <code>requestAnimationFrame</code>.</li>
+    <li><strong>Spectral / Inter / IBM&nbsp;Plex&nbsp;Mono</strong> — an elegant serif for the tide's
+      voice, a workhorse grotesque for body copy, and a mono that makes every number look like it
+      was read off an instrument.</li>
+  </ul>
+
+  <h2>Signature technique #1 — the wave system</h2>
+  <p>Every wave on the page — the hero water and the four section-boundary dividers — is the same
+    <code>WaveField</code> class pointed at a different canvas. Each band is <strong>two summed
+    sines</strong> (one long swell plus one short chop, moving in opposite directions), which is the
+    cheapest trick there is for water that never visibly repeats:</p>
+  <pre><code>const y = mid
+  + A * .62 * Math.sin(u / L.l1 * TAU + t * L.s1 + seed)
+  + A * .38 * Math.sin(u / L.l2 * TAU - t * L.s2 + seed * 1.7);</code></pre>
+  <p>The band is built as an open <code>Path2D</code>, cloned and closed to fill the water, and the
+    open copy is stroked with a faint foam line — so crest and body come from one set of points:</p>
+  <pre><code>const closed = new Path2D(open);
+closed.lineTo(w, h); closed.lineTo(0, h); closed.closePath();
+ctx.fill(closed);            // the water
+if (L.stroke) ctx.stroke(open);  // the foam crest</code></pre>
+  <p>One shared rAF loop drives all six canvases, but an IntersectionObserver marks which are on
+    screen and only those get drawn. Each divider gets a <code>data-seed</code> so no two flow in
+    phase. With <code>prefers-reduced-motion</code>, the loop never starts — every field is drawn
+    once at a fixed <code>t</code> and the ocean holds still.</p>
+
+  <h2>Signature technique #2 — the scroll descent</h2>
+  <p>The trick most people would reach for JS to do is pure CSS: the <em>document body's</em>
+    background is one vertical gradient from surface blue to midnight black, so scrolling the page
+    literally is descending through the water column — no JavaScript, no scroll listener, works in
+    every browser ever:</p>
+  <pre><code>body{
+  background:linear-gradient(180deg,
+    #0a2a43 0%, #072138 32%, #051b2e 52%,
+    #041524 72%, #020a16 100%);
+}</code></pre>
+  <p>JS then adds the instrumentation on top. A fixed mono HUD converts scroll progress into metres
+    and names the zone you're in — the sections are labelled 0&nbsp;m, 200&nbsp;m, 400&nbsp;m … 1000&nbsp;m
+    to match:</p>
+  <pre><code>const p = scrollY / (doc.scrollHeight - innerHeight);
+const d = Math.round(p * 1000);
+hud.textContent = String(d).padStart(4, '0');
+zone.textContent = d &lt; 180 ? 'sunlight zone'
+                 : d &lt; 860 ? 'twilight zone' : 'midnight zone';</code></pre>
+  <p>GSAP's ScrollTrigger scrubs one more layer — a fixed radial "veil" whose opacity rises with
+    depth, so the edges of the viewport dim the deeper you go. If GSAP fails to load, a plain scroll
+    listener does the same job; if motion is reduced, the veil stays off entirely.</p>
+
+  <h2>Signature technique #3 — data that rides the waves</h2>
+  <p>The tide chart is a canvas bar chart where the bars <em>flood</em> upward — each bar eases in
+    with a 110&nbsp;ms stagger, filled with a teal-to-transparent gradient and capped with a 2px foam
+    line, so the series reads as a tide coming in year over year. The donation panel runs the same
+    philosophy in reverse: a real radio group of preset amounts and a one-time/monthly toggle feed
+    one function that rewrites an <code>aria-live</code> line — "$25 hauls and logs 40&nbsp;kg" —
+    so screen readers hear the equivalence exactly when sighted users see it.</p>
+
+  <h2>Details that matter</h2>
+  <ul>
+    <li><strong>The donation controls are real form controls.</strong> Amounts are
+      <code>input type="radio"</code> in a fieldset (arrow keys work), the frequency toggle is a
+      second radio group styled as a segmented control, and the custom field checks its radio on
+      focus. Impact text updates via <code>aria-live="polite"</code>.</li>
+    <li><strong>Progressive enhancement.</strong> A <code>.js</code> class gates every reveal; without
+      scripts the hero shows a static SVG wave, the dividers fall back to CSS gradients, and every
+      word is readable.</li>
+    <li><strong>Reduced motion is a first-class render path.</strong> Static single-frame waves,
+      counters and chart at final values, transparency bars at full width, no smooth scroll, no veil.</li>
+    <li><strong>Coral discipline.</strong> One urgent accent (<code>#ff7a59</code>) reserved for the
+      scariest stat, low spot counts, and nothing else — urgency you ration stays urgent.</li>
+    <li><strong>DPR-capped canvases.</strong> All canvases render at
+      <code>min(devicePixelRatio, 2)</code> and resize on a 150&nbsp;ms debounce.</li>
+  </ul>
+
+  <p class="note">The tide remembers everything we give it. The site's only job is to make you
+    believe a dataset can be a love letter.</p>
+
+  <h2>Ship it on GitHub Pages</h2>
+  <p>Every path is relative and there is no build step, so deploying is three commands:</p>
+  <pre><code>gh repo create driftline-ocean --public --source . --push
+gh api --method POST /repos/USER/driftline-ocean/pages \
+  -f 'source[branch]=main' -f 'source[path]=/'
+# live at https://USER.github.io/driftline-ocean/ in ~1 min</code></pre>
+  <p>A <code>.nojekyll</code> file keeps Pages from processing the folder. That's the whole deploy.</p>
+
+  <hr class="rule" />
+  <p style="color:var(--faint);font-size:.9rem">Driftline is a design-showcase concept, not a real
+    nonprofit — the organisation, events and figures are illustrative. See the repository README for
+    the full demo-vs-real map.</p>
+  <a class="back" href="../">← Back to Driftline</a>
+</div>
+</body>
+</html>

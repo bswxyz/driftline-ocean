@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>document.documentElement.classList.add('js')</script>
+<title>Driftline — the tide remembers everything we give it</title>
+<meta name="description" content="Driftline is an ocean-conservation nonprofit: coastal cleanups, marine-protected-area advocacy and a citizen debris-logging program. Every kilogram is weighed, logged and turned into policy." />
+<meta name="theme-color" content="#0a2a43" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:title" content="Driftline — the tide remembers everything we give it" />
+<meta property="og:description" content="Coastal cleanups, marine-protected-area advocacy and citizen debris logging. Data-driven ocean conservation." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2a43'/%3E%3Cpath d='M8 26 Q16 16 24 26 T40 26 T56 26' stroke='%232bb4a6' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M8 40 Q16 30 24 40 T40 40 T56 40' stroke='%23bfe9df' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="depth-veil" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="./" aria-label="Driftline home">
+    <svg class="brand-mark" width="26" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true">
+      <path d="M1 4 Q4 1 7 4 T13 4 T19 4 T25 4" stroke="#bfe9df" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M1 9 Q4 6 7 9 T13 9 T19 9 T25 9" stroke="#2bb4a6" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M1 14 Q4 11 7 14 T13 14 T19 14 T25 14" stroke="#5c7d8e" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-word">Driftline</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#problem">The problem</a>
+    <a href="#programs">Programs</a>
+    <a href="#impact">Impact</a>
+    <a href="./guide/">Guide</a>
+    <a class="nav-cta" href="#donate">Donate</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ======================= 0 m · HERO ======================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal">Ocean conservation · est. 2019</p>
+      <h1 class="hero-title">
+        <span class="line"><span>The tide remembers</span></span>
+        <span class="line"><span><em>everything we give it.</em></span></span>
+      </h1>
+      <p class="hero-sub reveal">Driftline runs coastal cleanups, argues marine protected areas into
+        existence, and turns every piece of debris our volunteers log into open data that changes
+        policy. The ocean has been keeping our secrets in plastic. We're going back for them.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#donate">Give to the tide</a>
+        <a class="btn btn-ghost" href="#programs">Join a cleanup ↓</a>
+      </div>
+      <p class="hero-depth reveal" aria-hidden="true">0000 m · surface — sunlight zone</p>
+    </div>
+    <div class="hero-waves" aria-hidden="true">
+      <svg class="wave-fallback" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 96 Q180 48 360 96 T720 96 T1080 96 T1440 96 V320 H0 Z" fill="rgba(43,180,166,.10)"/>
+        <path d="M0 160 Q180 208 360 160 T720 160 T1080 160 T1440 160 V320 H0 Z" fill="rgba(43,180,166,.14)"/>
+        <path d="M0 224 Q180 184 360 224 T720 224 T1080 224 T1440 224 V320 H0 Z" fill="rgba(16,64,88,.55)"/>
+      </svg>
+      <canvas class="wavefield" data-waves="hero"></canvas>
+    </div>
+  </section>
+
+  <!-- ======================= 200 m · THE PROBLEM ======================= -->
+  <section id="problem" class="problem">
+    <div class="section-head">
+      <p class="kicker reveal">[ 0200 m · The problem ]</p>
+      <h2 class="reveal">What we let slip below the surface.</h2>
+      <p class="lede reveal">Debris doesn't disappear — it descends. Past the reach of sunlight,
+        past attention, out of mind. Here is what the water is carrying, in numbers.</p>
+    </div>
+
+    <div class="stats reveal" aria-label="Ocean debris, in numbers">
+      <div class="stat stat-urgent"><span class="s-num" data-to="11" data-dec="0">0</span><span class="s-suf">M t</span><span class="s-lbl">plastic entering the sea, every year</span></div>
+      <div class="stat"><span class="s-num" data-to="46" data-dec="0">0</span><span class="s-suf">k</span><span class="s-lbl">pieces of plastic per km² of surface water</span></div>
+      <div class="stat"><span class="s-num" data-to="800" data-dec="0">0</span><span class="s-suf">+</span><span class="s-lbl">marine species entangled or ingesting debris</span></div>
+      <div class="stat"><span class="s-num" data-to="2.9" data-dec="1">0</span><span class="s-suf">%</span><span class="s-lbl">of the ocean fully protected from extraction</span></div>
+    </div>
+
+    <figure class="chart reveal">
+      <div class="chart-top">
+        <h3>The counter-tide</h3>
+        <span class="chart-key">Debris recovered by Driftline crews · tonnes / year</span>
+      </div>
+      <canvas id="tideChart" role="img" aria-label="Bar chart: debris recovered by Driftline crews rises every year — 18 tonnes in 2019, 31 in 2020, 54 in 2021, 89 in 2022, 142 in 2023, 218 in 2024 and 306 tonnes in 2025."></canvas>
+      <figcaption>Every bar is thousands of gloved hands. The tide goes out with less than it came in with.</figcaption>
+    </figure>
+  </section>
+
+  <div class="wave-divider" aria-hidden="true"><canvas class="wavefield" data-waves="divider" data-seed="1"></canvas></div>
+
+  <!-- ======================= 400 m · PROGRAMS ======================= -->
+  <section id="programs" class="programs">
+    <div class="section-head">
+      <p class="kicker reveal">[ 0400 m · Programs ]</p>
+      <h2 class="reveal">Three ways we push back.</h2>
+      <p class="lede reveal">A cleanup that isn't weighed is a nice afternoon. A cleanup that is weighed,
+        sorted and logged is evidence. Everything Driftline does ends in a dataset someone in a
+        hearing room can't ignore.</p>
+    </div>
+
+    <div class="prog-grid">
+      <article class="prog reveal">
+        <span class="prog-n">P·01</span>
+        <h3>Coastal cleanups</h3>
+        <p>Crews, gloves, grabbers and tide tables. We clear beaches, estuaries and jetties at low
+          tide — and every kilogram comes off the sand across a scale.</p>
+        <p class="prog-stat"><span>1,900+</span> cleanups run · every kilo weighed &amp; sorted</p>
+      </article>
+      <article class="prog reveal">
+        <span class="prog-n">P·02</span>
+        <h3>MPA advocacy</h3>
+        <p>We turn debris data into protected water — mapping accumulation zones and walking the
+          numbers into marine-protected-area hearings until the line moves on the chart.</p>
+        <p class="prog-stat"><span>9</span> MPAs won or expanded · 31,000 km² safeguarded</p>
+      </article>
+      <article class="prog reveal">
+        <span class="prog-n">P·03</span>
+        <h3>Citizen debris logging</h3>
+        <p>Every walk on the beach becomes fieldwork. Log what you find — type, weight, position —
+          and it lands in the same open dataset our policy team argues from.</p>
+        <p class="prog-stat"><span>96,000</span> items logged · one open dataset</p>
+      </article>
+    </div>
+
+    <div class="events reveal">
+      <div class="events-head">
+        <h3>Join a cleanup</h3>
+        <p>Gear provided. Tide tables consulted. Bring hands.</p>
+      </div>
+      <ol class="event-list">
+        <li class="event">
+          <div class="ev-date" aria-hidden="true"><span class="ev-dow">Sat</span><span class="ev-day">18</span><span class="ev-mon">Jul</span></div>
+          <div class="ev-body">
+            <h4>Cape Hollow · North Beach</h4>
+            <p class="ev-meta">Low tide 07:42 · meet at the pier steps · gloves &amp; grabbers provided</p>
+          </div>
+          <div class="ev-side">
+            <span class="ev-spots"><span class="ev-count">18</span> of 60 spots left</span>
+            <button class="ev-join" type="button" aria-pressed="false">Join<span class="sr-only"> the Cape Hollow North Beach cleanup, Saturday July 18</span></button>
+          </div>
+        </li>
+        <li class="event">
+          <div class="ev-date" aria-hidden="true"><span class="ev-dow">Sun</span><span class="ev-day">26</span><span class="ev-mon">Jul</span></div>
+          <div class="ev-body">
+            <h4>Merrow Estuary flats</h4>
+            <p class="ev-meta">Low tide 09:15 · waders provided · soft mud — boots stay on the bank</p>
+          </div>
+          <div class="ev-side">
+            <span class="ev-spots ev-low"><span class="ev-count">7</span> of 40 spots left</span>
+            <button class="ev-join" type="button" aria-pressed="false">Join<span class="sr-only"> the Merrow Estuary flats cleanup, Sunday July 26</span></button>
+          </div>
+        </li>
+        <li class="event">
+          <div class="ev-date" aria-hidden="true"><span class="ev-dow">Sat</span><span class="ev-day">09</span><span class="ev-mon">Aug</span></div>
+          <div class="ev-body">
+            <h4>Pelican Slip jetty</h4>
+            <p class="ev-meta">Low tide 08:03 · family-friendly · all gear provided, kids' sizes too</p>
+          </div>
+          <div class="ev-side">
+            <span class="ev-spots"><span class="ev-count">33</span> of 80 spots left</span>
+            <button class="ev-join" type="button" aria-pressed="false">Join<span class="sr-only"> the Pelican Slip jetty cleanup, Saturday August 9</span></button>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wave-divider" aria-hidden="true"><canvas class="wavefield" data-waves="divider" data-seed="2"></canvas></div>
+
+  <!-- ======================= 600 m · IMPACT ======================= -->
+  <section id="impact" class="impact">
+    <div class="section-head">
+      <p class="kicker reveal">[ 0600 m · Impact ]</p>
+      <h2 class="reveal">Receipts, weighed to the kilogram.</h2>
+      <p class="lede reveal">We don't do vibes. Every figure below comes off a scale, a sign-in sheet
+        or a survey log — audited annually and published in the open.</p>
+    </div>
+
+    <div class="stats reveal" aria-label="Driftline impact since 2019">
+      <div class="stat"><span class="s-num" data-to="858" data-dec="0">0</span><span class="s-suf">t</span><span class="s-lbl">debris removed &amp; weighed since 2019</span></div>
+      <div class="stat"><span class="s-num" data-to="12480" data-dec="0" data-sep="1">0</span><span class="s-suf"></span><span class="s-lbl">volunteers mobilised</span></div>
+      <div class="stat"><span class="s-num" data-to="412" data-dec="0">0</span><span class="s-suf">km</span><span class="s-lbl">coastline cleaned &amp; surveyed</span></div>
+      <div class="stat"><span class="s-num" data-to="96" data-dec="0">0</span><span class="s-suf">k</span><span class="s-lbl">debris items logged by citizens</span></div>
+    </div>
+
+    <div class="equiv-wrap">
+      <p class="equiv-title reveal">What a gift becomes in the water</p>
+      <div class="equiv reveal">
+        <div class="eq"><span class="eq-amt">$10</span><span class="eq-arrow" aria-hidden="true">→</span><p>kits two first-time volunteers — gloves, grabbers, bags and a tide table.</p></div>
+        <div class="eq"><span class="eq-amt">$25</span><span class="eq-arrow" aria-hidden="true">→</span><p>hauls and logs 40 kg of shoreline debris, weighed into open data.</p></div>
+        <div class="eq"><span class="eq-amt">$50</span><span class="eq-arrow" aria-hidden="true">→</span><p>clears 80 kg and funds the sort-and-count that turns waste into evidence.</p></div>
+        <div class="eq"><span class="eq-amt">$100</span><span class="eq-arrow" aria-hidden="true">→</span><p>underwrites a one-kilometre shoreline survey, first glove to final datapoint.</p></div>
+      </div>
+    </div>
+
+    <div class="transparency reveal">
+      <div class="tr-copy">
+        <h3>Where a dollar goes</h3>
+        <p>Audited every year. The full Tide Report — financials, tonnage tables, survey maps —
+          ships to every donor and lives in the open.</p>
+      </div>
+      <ul class="tr-bars">
+        <li class="tr-row"><span class="tr-lbl">Cleanups &amp; field programs</span><span class="tr-bar"><span class="tr-fill" style="--w:81%"></span></span><span class="tr-val">81¢</span></li>
+        <li class="tr-row"><span class="tr-lbl">Advocacy &amp; open data</span><span class="tr-bar"><span class="tr-fill" style="--w:12%"></span></span><span class="tr-val">12¢</span></li>
+        <li class="tr-row"><span class="tr-lbl">Operations</span><span class="tr-bar"><span class="tr-fill" style="--w:7%"></span></span><span class="tr-val">7¢</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wave-divider" aria-hidden="true"><canvas class="wavefield" data-waves="divider" data-seed="3"></canvas></div>
+
+  <!-- ======================= 800 m · DONATE ======================= -->
+  <section id="donate" class="donate">
+    <div class="donate-grid">
+      <div class="donate-copy">
+        <p class="kicker reveal">[ 0800 m · Give ]</p>
+        <h2 class="reveal">Fund the counter-tide.</h2>
+        <p class="lede reveal">Give once and the shoreline is lighter by morning. Give monthly and a
+          crew stays supplied, a dataset keeps growing, and somewhere a protected area gets harder
+          to argue against.</p>
+        <p class="donate-line reveal">Salt water covers most of the planet.<br /><em>So does what we do next.</em></p>
+      </div>
+
+      <form class="donate-form reveal" id="donateForm" novalidate>
+        <fieldset class="freq">
+          <legend class="f-legend">Frequency</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="freq" value="once" checked /><span class="seg-face">One-time</span></label>
+            <label class="seg-opt"><input type="radio" name="freq" value="monthly" /><span class="seg-face">Monthly</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="amounts">
+          <legend class="f-legend">Amount <span class="f-cur">USD</span></legend>
+          <div class="amount-grid">
+            <label class="amt"><input class="amt-radio" type="radio" name="amount" value="10" /><span class="amt-face">$10</span></label>
+            <label class="amt"><input class="amt-radio" type="radio" name="amount" value="25" checked /><span class="amt-face">$25</span></label>
+            <label class="amt"><input class="amt-radio" type="radio" name="amount" value="50" /><span class="amt-face">$50</span></label>
+            <label class="amt"><input class="amt-radio" type="radio" name="amount" value="100" /><span class="amt-face">$100</span></label>
+            <div class="amt amt-custom">
+              <input class="amt-radio" type="radio" name="amount" value="custom" id="amtCustomRadio" aria-label="Custom amount" />
+              <label class="amt-face amt-face-custom" for="amtCustomRadio">
+                <span class="c-cur" aria-hidden="true">$</span>
+                <input id="customAmt" type="number" min="1" max="25000" step="1" inputmode="numeric" placeholder="Other" aria-label="Custom amount in US dollars" />
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="impact-line" id="impactLine" aria-live="polite">Your $25 hauls and logs 40&nbsp;kg of shoreline debris — weighed into open data.</p>
+
+        <button class="btn btn-primary btn-donate" id="donateBtn" type="submit">Donate $25</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="form-note">Design demo — no payment is processed and no data leaves this page.</p>
+      </form>
+    </div>
+  </section>
+
+  <div class="wave-divider wave-divider-deep" aria-hidden="true"><canvas class="wavefield" data-waves="divider" data-seed="4"></canvas></div>
+</main>
+
+<!-- ======================= 1000 m · FOOTER ======================= -->
+<footer class="footer">
+  <p class="foot-depth">1000 m · midnight zone — sunlight never reaches here. Some of what we drop does.</p>
+  <div class="foot-top">
+    <a class="foot-brand" href="./">Driftline</a>
+    <div class="foot-links">
+      <a href="#problem">The problem</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#donate">Donate</a><a href="./guide/">Guide</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Driftline — a design-showcase concept, not a real nonprofit. Figures are illustrative.</span>
+    <span>Designed &amp; built by Fable · <a href="./guide/">How this was built →</a></span>
+  </div>
+</footer>
+
+<div class="depth-hud" aria-hidden="true"><span class="hud-tick">▾</span> <span id="hudDepth">0000</span> m · <span id="hudZone">sunlight zone</span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="./main.js" defer></script>
+</body>
+</html>
